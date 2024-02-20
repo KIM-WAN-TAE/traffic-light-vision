@@ -1,4 +1,4 @@
-# Yolo-Nas-tutorial-
+
 Yolo-Nas(tutorial)
 import datetime
 import cv2
