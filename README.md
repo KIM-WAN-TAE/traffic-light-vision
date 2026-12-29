@@ -2,14 +2,15 @@
 
 # 신호등 인식 | 주석 변환과 색상 판별
 
+## 코드 개요
+
 학습 데이터의 좌표 오류와 영상에서의 색상 판단을 따로 검사합니다. [변환기](convert_labels.py)는 신호 속성 11종을 클래스 ID로 바꾸고 두 모서리를 YOLO의 정규화된 중심점과 폭·높이로 변환합니다.
 
-## 브랜치별 구현
+**주요 기여** · 두 모서리의 순서를 정규화하고 이미지 밖의 박스를 거부하도록 했습니다. 검출 후에는 빨간색이 HSV 색상환 양끝에 걸치는 경우도 검사합니다.
 
-- [`archive/opencv-dnn`](https://github.com/KIM-WAN-TAE/traffic-light-vision/tree/archive/opencv-dnn) · OpenCV DNN으로 YOLOv3 추론과 NMS 확인
-- [`archive/yolo-tracking`](https://github.com/KIM-WAN-TAE/traffic-light-vision/tree/archive/yolo-tracking) · YOLOv8 검출 결과를 Deep SORT 추적 ID로 연결
+[`convert_labels.py`](convert_labels.py) · [`color_bgr2hsv_detect.py`](color_bgr2hsv_detect.py) · [`test_vision.py`](tests/test_vision.py)
 
-[노트북 원본 변경 내역](https://github.com/KIM-WAN-TAE/traffic-light-vision/pull/2) · [객체 추적 원본 변경 내역](https://github.com/KIM-WAN-TAE/traffic-light-vision/pull/3)
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
@@ -63,14 +64,41 @@ flowchart TB
 | [Color rules](color_bgr2hsv_detect.py) | BGR crop restricted to a detection | Combine both red hue intervals. Red with green maps to the left-turn case. Empty crops return `etc`. |
 | [Sample](examples/signals.json) | 100 by 50 pixels | A 40 by 20 box centered at pixel 40,20 yields four normalized values of 0.4. |
 
-## 샘플 한 건을 직접 변환하기
+## 빠른 실행
 
-입력은 [100 × 50 예시](examples/signals.json)의 빨간 신호입니다. 두 점 `(20, 10)`, `(60, 30)`의 중심은 `(40, 20)`입니다. 출력은 `2 0.4 0.4 0.4 0.4`입니다.
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/traffic-light-vision.git
+cd traffic-light-vision
+```
+
+</details>
+
+**Python 3.12** · 저장소 루트에서 실행합니다.
 
 ```bash
 python3 convert_labels.py examples out --width 100 --height 50
 cat out/signals.txt
 ```
+
+기대값은 `2 0.4 0.4 0.4 0.4`입니다. 첫 값은 클래스, 나머지는 중심 x·y와 폭·높이 비율입니다.
+
+### 실제 구동 조건과 순서
+
+화면이 있는 별도 환경에 Ultralytics와 GUI 지원 OpenCV를 설치한 뒤 `python3 color_bgr2hsv_detect.py frame.jpg --weights best.pt`로 실제 영상 한 장을 검사합니다.
+
+## 브랜치별 구현
+
+- [`archive/opencv-dnn`](https://github.com/KIM-WAN-TAE/traffic-light-vision/tree/archive/opencv-dnn) · OpenCV DNN으로 YOLOv3 추론과 NMS 확인
+- [`archive/yolo-tracking`](https://github.com/KIM-WAN-TAE/traffic-light-vision/tree/archive/yolo-tracking) · YOLOv8 검출 결과를 Deep SORT 추적 ID로 연결
+
+[노트북 원본 변경 내역](https://github.com/KIM-WAN-TAE/traffic-light-vision/pull/2) · [객체 추적 원본 변경 내역](https://github.com/KIM-WAN-TAE/traffic-light-vision/pull/3)
+
+## 샘플 한 건을 직접 변환하기
+
+입력은 [100 × 50 예시](examples/signals.json)의 빨간 신호입니다. 두 점 `(20, 10)`, `(60, 30)`의 중심은 `(40, 20)`입니다. 출력은 `2 0.4 0.4 0.4 0.4`입니다.
 
 모서리 순서가 바뀌면 정렬하고, 빈 박스·화면 밖 좌표·알 수 없는 클래스는 오류로 중단합니다. 입력 JSON과 이미지는 수정하지 않습니다.
 

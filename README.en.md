@@ -2,14 +2,15 @@
 
 # Traffic light vision | Labels and color
 
+## Code overview
+
 The [converter](convert_labels.py) maps 11 signal attributes to class IDs and turns two rectangle corners into normalized YOLO center, width and height values. Annotation checks run independently of inference.
 
-## Related branches
+**Contribution** · The converter handles reversed corners and rejects boxes outside the image. The color check covers both red hue ranges around the HSV wraparound.
 
-- [`archive/opencv-dnn`](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/archive/opencv-dnn/README.en.md) · YOLOv3 inference and NMS in OpenCV DNN
-- [`archive/yolo-tracking`](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/archive/yolo-tracking/README.en.md) · YOLOv8 detections and Deep SORT track IDs
+[`convert_labels.py`](convert_labels.py) · [`color_bgr2hsv_detect.py`](color_bgr2hsv_detect.py) · [`test_vision.py`](tests/test_vision.py)
 
-[Original notebook review](https://github.com/KIM-WAN-TAE/traffic-light-vision/pull/2) · [Original tracking review](https://github.com/KIM-WAN-TAE/traffic-light-vision/pull/3)
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -63,14 +64,41 @@ flowchart TB
 | [Color rules](color_bgr2hsv_detect.py) | BGR crop restricted to a detection | Combine both red hue intervals. Red with green maps to the left-turn case. Empty crops return `etc`. |
 | [Sample](examples/signals.json) | 100 by 50 pixels | A 40 by 20 box centered at pixel 40,20 yields four normalized values of 0.4. |
 
-## Work through one example
+## Quick start
 
-In the [100 × 50 example](examples/signals.json), the red box spans `(20, 10)` to `(60, 30)`. Its center is `(40, 20)`. The expected line is `2 0.4 0.4 0.4 0.4`.
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/traffic-light-vision.git
+cd traffic-light-vision
+```
+
+</details>
+
+**Python 3.12** · From the repository root
 
 ```bash
 python3 convert_labels.py examples out --width 100 --height 50
 cat out/signals.txt
 ```
+
+Expect `2 0.4 0.4 0.4 0.4`. The class is followed by normalized center x, center y, width and height.
+
+### Run the full workflow
+
+In a separate desktop environment with Ultralytics and GUI-enabled OpenCV, run `python3 color_bgr2hsv_detect.py frame.jpg --weights best.pt` on a real frame.
+
+## Related branches
+
+- [`archive/opencv-dnn`](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/archive/opencv-dnn/README.en.md) · YOLOv3 inference and NMS in OpenCV DNN
+- [`archive/yolo-tracking`](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/archive/yolo-tracking/README.en.md) · YOLOv8 detections and Deep SORT track IDs
+
+[Original notebook review](https://github.com/KIM-WAN-TAE/traffic-light-vision/pull/2) · [Original tracking review](https://github.com/KIM-WAN-TAE/traffic-light-vision/pull/3)
+
+## Work through one example
+
+In the [100 × 50 example](examples/signals.json), the red box spans `(20, 10)` to `(60, 30)`. Its center is `(40, 20)`. The expected line is `2 0.4 0.4 0.4 0.4`.
 
 The converter reorders reversed corners and rejects empty boxes, coordinates outside the image and unknown classes. It leaves the input JSON and images untouched.
 
