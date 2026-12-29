@@ -6,20 +6,33 @@ This experiment follows an object across webcam frames. It converts detector cor
 
 ## System architecture
 
-The webcam script connects single-frame detections to a tracker. The notebook is a separate, earlier inference experiment.
+Deep SORT receives box extents and the original image. The display draws IDs only after track confirmation.
 
-[![Tracking objects across webcam frames](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![Per-frame detections and persistent tracks](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["Webcam frame"] --> B["YOLOv8n"]
-B --> C["Filter confidence at 0.6"]
-C --> D["Convert corners to width and height"]
-D --> E["Deep SORT"]
-E --> F["Draw confirmed IDs and frame rate"]
+flowchart TB
+    A(["VideoCapture(0) · 640 × 480 · BGR"])
+    B[("yolov8n.pt · External weights")]
+    C["YOLO.predict · xmin · ymin · xmax · ymax"]
+    D{"confidence ≥ 0.6 · Filter each detection"}
+    E["Box conversion · left · top · width · height"]
+    F(["Skip box · No candidate for this box"])
+    G["DeepSort.update_tracks · max_age = 50 · frame + detections"]
+    H(["Confirmed tracks · track_id · to_ltrb()"])
+    I(["Frame timing · FPS = 1 / Δt"])
+    A -->|"frame"| C
+    B -->|"weights"| C
+    C -->|"boxes"| D
+    D -->|"keep"| E
+    D -->|"below threshold"| F
+    E -->|"score · class · box"| G
+    A -.->|" original frame"| G
+    G -->|"is_confirmed()"| H
+    G -->|"elapsed time"| I
 ```
 
 </details>

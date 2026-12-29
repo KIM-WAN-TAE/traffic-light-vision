@@ -1,98 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="716" viewBox="0 0 1200 716" role="img" aria-labelledby="title desc">
-<title id="title">Tracking objects across webcam frames</title><desc id="desc">A detection can be visible before its track ID is confirmed.</desc>
-<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill="#cfdae9"/></pattern><pattern id="tech" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#31516d" stroke-width="1"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="116" rx="0" fill="#10223c" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="9" height="116" rx="0" fill="#43dfbd" stroke="none" stroke-width="1.5" />
-<text x="40" y="37" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17" fill="#76e5cf" font-weight="700" letter-spacing="1.6" text-anchor="start" data-limit="838">YOLOV8   /   DEEP SORT   /   COMPONENT VIEW</text>
-<text x="38" y="85" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="37" fill="#ffffff" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="841">Tracking objects across webcam frames</text>
-<g transform="translate(895 0)">
-<rect x="0" y="0" width="305" height="116" rx="0" fill="url(#tech)" stroke="none" stroke-width="1.5" />
-<path d="M65 31V15H85M210 15H230V31M230 84V100H210M85 100H65V84M147 8V108M44 58H253" fill="none" stroke="#74a6cd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M100 36L147 15L194 36V79L147 101L100 79ZM100 36L147 58L194 36M147 58V101" fill="none" stroke="#76e5cf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M100 79L147 58L194 79M147 15V58" fill="none" stroke="#74a6cd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
-<circle cx="100" cy="36" r="3.8" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="194" cy="36" r="3.8" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="147" cy="58" r="3.8" fill="#76e5cf" stroke="none" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="title desc">
+<title id="title">Per-frame detections and persistent tracks</title><desc id="desc">Deep SORT receives box extents and the original image. The display draws IDs only after track confirmation.</desc>
+<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
+<path d="M265 96 L265 132 Q265 144 277 144 L420 144 Q432 144 432 156 L432 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="265" cy="96" r="3.7" fill="#365573"/>
+<path d="M695 96 L695 132 Q695 144 683 144 L540 144 Q528 144 528 156 L528 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="695" cy="96" r="3.7" fill="#365573"/>
+<path d="M480 236 L480 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="236" r="3.7" fill="#365573"/>
+<path d="M432 376 L432 384 Q432 396 420 396 L277 396 Q265 396 265 408 L265 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="432" cy="376" r="3.7" fill="#365573"/>
+<path d="M528 376 L528 384 Q528 396 540 396 L683 396 Q695 396 695 408 L695 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="528" cy="376" r="3.7" fill="#365573"/>
+<path d="M265 516 L265 538 Q265 550 277 550 L468 550 Q480 550 480 562 L480 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="265" cy="516" r="3.7" fill="#365573"/>
+<path d="M89 60 L34 60 Q22 60 22 72 L22 608 Q22 620 34 620 L245 620" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M251 620 l-11.0 5.5 l0 -11 Z" fill="#365573"/>
+<circle cx="89" cy="60" r="3.7" fill="#365573"/>
+<path d="M432 656 L432 664 Q432 676 420 676 L277 676 Q265 676 265 688 L265 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="432" cy="656" r="3.7" fill="#365573"/>
+<path d="M528 656 L528 664 Q528 676 540 676 L683 676 Q695 676 695 688 L695 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="528" cy="656" r="3.7" fill="#365573"/>
+<text x="265" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">frame</text>
+<text x="695" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">weights</text>
+<text x="518" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">boxes</text>
+<text x="265" y="423" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">keep</text>
+<text x="695" y="423" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">below threshold</text>
+<text x="372" y="540" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">score · class · box</text>
+<text x="33" y="340" font-size="17" font-weight="700" fill="#365573" transform="rotate(90 33 340)"> original frame</text>
+<text x="265" y="703" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">is_confirmed()</text>
+<text x="695" y="703" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">elapsed time</text>
+<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="89" y="24" width="352" height="72" rx="36"/>
 </g>
-<rect x="25" y="140" width="1150" height="207" rx="16" fill="#eaf2ff" stroke="#b2cef3" stroke-width="1.5" />
-<rect x="46" y="155" width="35" height="25" rx="6" fill="#1b5db3" stroke="none" stroke-width="1.5" />
-<text x="63.5" y="173" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">01</text>
-<text x="93" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#1b5db3" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="830">FRAME INFERENCE</text>
-<rect x="49" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(70 213) scale(0.9167)">
-<path d="M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="265" y="58" font-size="21" font-weight="700" fill="#132f4b">VideoCapture(0)</text>
+<text x="265" y="82" font-size="17.5" font-weight="400" fill="#284762">640 × 480 · BGR</text>
+<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<path d="M511 33 c0 -12 368 -12 368 0 v54 c0 12 -368 12 -368 0 Z"/><path d="M511 33 c0 10 368 10 368 0" fill="none" stroke-width="1.2"/>
 </g>
-<text x="102" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">OPENCV</text>
-<text x="70" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Webcam capture</text>
-<text x="70" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Camera index 0</text>
-<rect x="449" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(470 213) scale(0.9167)">
-<path d="M2 5h5v5H2ZM2 15h5v5H2ZM17 9h5v6h-5ZM7 7l10 4M7 17l10-4M12 5v14" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="695" y="62" font-size="21" font-weight="700" fill="#132f4b">yolov8n.pt</text>
+<text x="695" y="83" font-size="17.5" font-weight="400" fill="#284762">External weights</text>
+<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="252" y="164" width="456" height="72" rx="9"/>
 </g>
-<text x="502" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">ULTRALYTICS</text>
-<text x="470" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">YOLOv8n</text>
-<text x="470" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Bounding boxes and scores</text>
-<rect x="849" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(870 213) scale(0.9167)">
-<path d="M2 4h20l-8 9v6l-4 2v-8Z" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="198" font-size="21" font-weight="700" fill="#132f4b">YOLO.predict</text>
+<text x="480" y="222" font-size="17.5" font-weight="400" fill="#284762">xmin · ymin · xmax · ymax</text>
+<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<path d="M275 304 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
 </g>
-<text x="902" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">CONFIDENCE</text>
-<text x="870" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Filter detections</text>
-<text x="870" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Keep scores ≥ 0.6</text>
-<rect x="25" y="426" width="1150" height="207" rx="16" fill="#e2f6f2" stroke="#9ad8cb" stroke-width="1.5" />
-<rect x="46" y="441" width="35" height="25" rx="6" fill="#007361" stroke="none" stroke-width="1.5" />
-<text x="63.5" y="459" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">02</text>
-<text x="93" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#007361" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="479">IDENTITY TRACKING</text>
-<rect x="49" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(70 499) scale(0.9167)">
-<path d="M2 4h20v14H2ZM8 21h8m-4-3v3M5 14l4-4 4 2 5-5" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="480" y="338" font-size="21" font-weight="700" fill="#132f4b">confidence ≥ 0.6</text>
+<text x="480" y="362" font-size="17.5" font-weight="400" fill="#284762">Filter each detection</text>
+<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="81" y="444" width="368" height="72" rx="9"/>
 </g>
-<text x="102" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">PREVIEW</text>
-<text x="70" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Draw confirmed IDs</text>
-<text x="70" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Display per-frame FPS</text>
-<rect x="449" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(470 499) scale(0.9167)">
-<path d="M12 2l10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="265" y="478" font-size="21" font-weight="700" fill="#132f4b">Box conversion</text>
+<text x="265" y="502" font-size="17.5" font-weight="400" fill="#284762">left · top · width · height</text>
+<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="519" y="444" width="352" height="72" rx="36"/>
 </g>
-<text x="502" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">DEEP SORT</text>
-<text x="470" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Track identities</text>
-<text x="470" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Maximum age 50 frames</text>
-<rect x="849" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(870 499) scale(0.9167)">
-<path d="M12 2l10 5v10l-10 5-10-5V7ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="695" y="478" font-size="21" font-weight="700" fill="#132f4b">Skip box</text>
+<text x="695" y="502" font-size="17.5" font-weight="400" fill="#284762">No candidate for this box</text>
+<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="252" y="584" width="456" height="72" rx="9"/>
 </g>
-<text x="902" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">BOX ADAPTER</text>
-<text x="870" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Convert corners</text>
-<text x="870" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Left, top, width and height</text>
-<path d="M351 261L447 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(447 261) rotate(0.0)" fill="#405573"/>
-<text x="400.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">frame</text>
-<path d="M751 261L847 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(847 261) rotate(0.0)" fill="#405573"/>
-<text x="800.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">boxes</text>
-<path d="M1000 326L1000 481" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(1000 481) rotate(90.0)" fill="#405573"/>
-<text x="1013" y="421.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17.5" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="start" data-limit="168">accepted boxes</text>
-<path d="M849 547L753 547" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(753 547) rotate(180.0)" fill="#405573"/>
-<text x="800.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">extents</text>
-<path d="M449 547L353 547" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(353 547) rotate(180.0)" fill="#405573"/>
-<text x="400.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">tracks</text>
-<path d="M200 326V378.0Q200 391.0 213 391.0H492Q505 391.0 505 404.0" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M505 404.0L505 481" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(505 481) rotate(90.0)" fill="#405573"/>
-<text x="352.5" y="382.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="243">original frame</text>
-<path d="M37 681L82 681" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(82 681) rotate(0.0)" fill="#405573"/>
-<text x="94" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="start">Data / request</text>
-<text x="1164" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="18" fill="#142c48" font-weight="600" letter-spacing="0" text-anchor="end" data-limit="890">A detection can be visible before its track ID is confirmed.</text>
-</svg>
+<text x="480" y="618" font-size="21" font-weight="700" fill="#132f4b">DeepSort.update_tracks</text>
+<text x="480" y="642" font-size="17.5" font-weight="400" fill="#284762">max_age = 50 · frame + detections</text>
+<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="89" y="724" width="352" height="72" rx="36"/>
+</g>
+<text x="265" y="758" font-size="21" font-weight="700" fill="#132f4b">Confirmed tracks</text>
+<text x="265" y="782" font-size="17.5" font-weight="400" fill="#284762">track_id · to_ltrb()</text>
+<g id="node-I" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="519" y="724" width="352" height="72" rx="36"/>
+</g>
+<text x="695" y="758" font-size="21" font-weight="700" fill="#132f4b">Frame timing</text>
+<text x="695" y="782" font-size="17.5" font-weight="400" fill="#284762">FPS = 1 / Δt</text>
+</g></svg>
