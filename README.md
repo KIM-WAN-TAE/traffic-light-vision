@@ -2,7 +2,15 @@
 
 # OpenCV DNN · YOLOv3 검출 결과 해석
 
+## 코드 개요
+
 학습된 모델의 출력 배열이 이미지 위의 박스로 바뀌는 과정을 셀 단위로 살펴보는 초기 실험입니다. 입력 크기 변환과 중복 박스 제거를 분리해 확인할 수 있습니다.
+
+**주요 기여** · YOLOv3의 출력에서 후보 박스를 만들고 중복을 제거하는 단계를 분리해 신뢰도와 NMS 임계값의 영향을 관찰합니다.
+
+[`practice2.ipynb`](practice2.ipynb)
+
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
@@ -51,6 +59,37 @@ flowchart TB
 | [Notebook](practice2.ipynb) | Image, cfg and weights | Scale image values by 1/255 and create a 416 by 416 blob. |
 | Candidate filter | Network outputs | The notebook reads objectness at index 4 and uses a threshold of 0.9. |
 | Suppression | Boxes and scores | Inspect the NMS call with overlap threshold 0.5 before adapting it to a different detector. |
+
+## 빠른 실행
+
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch archive/opencv-dnn --single-branch https://github.com/KIM-WAN-TAE/traffic-light-vision.git
+cd traffic-light-vision
+```
+
+</details>
+
+**Python 3.12** · 저장소 루트에서 실행합니다.
+
+```bash
+python3 - <<'PY'
+import json
+from pathlib import Path
+cells = json.loads(Path('practice2.ipynb').read_text())['cells']
+for i, cell in enumerate(cells):
+    if cell['cell_type'] == 'code':
+        print(i, ''.join(cell['source']).strip().split('\n')[0])
+PY
+```
+
+실행할 코드 셀의 번호와 첫 줄을 확인합니다. 모델 파일은 아직 열지 않습니다.
+
+### 실제 구동 조건과 순서
+
+NumPy, OpenCV, Jupyter를 설치하고 `darknet_model/` 아래에 `yolov3.cfg`, `yolov3.weights`, `yolov3.txt`를 둡니다. 루트에 `frame_2.jpg`를 넣고 `jupyter notebook practice2.ipynb`에서 셀을 순서대로 실행합니다.
 
 ## 코드에서 확인할 지점
 

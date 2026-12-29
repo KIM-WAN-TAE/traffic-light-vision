@@ -2,7 +2,15 @@
 
 # OpenCV DNN · Reading YOLOv3 detections
 
+## Code overview
+
 This notebook traces the path from a network output array to image boxes. Each cell isolates an operation, from input scaling to duplicate suppression.
+
+**Contribution** · The notebook isolates candidate generation and suppression so score filtering can be compared with overlap filtering.
+
+[`practice2.ipynb`](practice2.ipynb)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -51,6 +59,37 @@ flowchart TB
 | [Notebook](practice2.ipynb) | Image, cfg and weights | Scale image values by 1/255 and create a 416 by 416 blob. |
 | Candidate filter | Network outputs | The notebook reads objectness at index 4 and uses a threshold of 0.9. |
 | Suppression | Boxes and scores | Inspect the NMS call with overlap threshold 0.5 before adapting it to a different detector. |
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch archive/opencv-dnn --single-branch https://github.com/KIM-WAN-TAE/traffic-light-vision.git
+cd traffic-light-vision
+```
+
+</details>
+
+**Python 3.12** · From the repository root
+
+```bash
+python3 - <<'PY'
+import json
+from pathlib import Path
+cells = json.loads(Path('practice2.ipynb').read_text())['cells']
+for i, cell in enumerate(cells):
+    if cell['cell_type'] == 'code':
+        print(i, ''.join(cell['source']).strip().split('\n')[0])
+PY
+```
+
+This lists code cell indices and their first lines without loading weights.
+
+### Run the system
+
+Install NumPy, OpenCV and Jupyter. Place `yolov3.cfg`, `yolov3.weights` and `yolov3.txt` under `darknet_model/`, with `frame_2.jpg` at the root. Run the cells in order using `jupyter notebook practice2.ipynb`.
 
 ## What to inspect
 
