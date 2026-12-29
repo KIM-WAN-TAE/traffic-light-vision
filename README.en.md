@@ -2,13 +2,21 @@
 
 # YOLOv8 and Deep SORT · Tracking across frames
 
-## Code overview
+## When to use it
 
-This experiment follows an object across webcam frames. It converts detector corner coordinates to the origin and dimensions consumed by the tracker.
+Track the same object across webcam frames. YOLOv8 locates objects in each image and Deep SORT matches them to earlier observations.
 
-**Contribution** · The adapter converts YOLO corners to top-left, width and height. It waits for a confirmed track before drawing the ID.
+> **Example** · For corners (20, 10) and (60, 30), the tracker receives `[20, 10, 40, 20]`. The last two values are width and height.
 
-[`opencv.py`](opencv.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Filter](opencv.py#L30-L36) | Discard detections with confidence below 0.6. |
+| [Convert](opencv.py#L38-L43) | Subtract the top-left corner from the bottom-right corner to obtain width and height. |
+| [Display](opencv.py#L45-L57) | Associate the detection with previous observations and display an ID only after confirmation. |
+
+**My contribution** · I adapted detector coordinates for the tracker. A missing ID on the first frame may simply mean the track is still tentative.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -53,13 +61,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Detection](opencv.py) | Webcam index 0 and external weights | Keep boxes at confidence 0.6 or higher. |
 | Tracking | Boxes, confidence, class and frame | Pass top-left coordinates and extents to Deep SORT with `max_age=50`. |
 | Display | Confirmed tracks | Draw track IDs. Per-frame processing time is a local measurement, independent of tracking accuracy. |
+
+[`opencv.py`](opencv.py)
+
+</details>
 
 ## Quick start
 

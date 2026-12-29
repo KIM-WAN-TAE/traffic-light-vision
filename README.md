@@ -2,13 +2,21 @@
 
 # YOLOv8과 Deep SORT · 프레임 사이의 객체 추적
 
-## 코드 개요
+## 언제 사용하나요?
 
-같은 물체가 여러 프레임에 걸쳐 검출될 때 ID를 유지하는 실험입니다. 검출기가 내보낸 모서리 좌표를 추적기가 받는 시작점과 폭·높이로 바꿉니다.
+웹캠 영상에서 같은 사람이 몇 프레임 동안 어디로 움직였는지 추적합니다. YOLOv8이 현재 프레임에서 물체를 찾고 Deep SORT가 이전 프레임의 물체와 연결합니다.
 
-**주요 기여** · YOLO의 모서리 좌표를 Deep SORT가 받는 좌상단·폭·높이로 변환하고 확정된 트랙에만 ID를 표시합니다.
+> **예시** · 검출 박스의 양 모서리가 (20, 10), (60, 30)이면 추적기에는 `[20, 10, 40, 20]`을 보냅니다. 뒤의 두 값은 오른쪽 아래 좌표가 아니라 폭과 높이입니다.
 
-[`opencv.py`](opencv.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [검출 필터](opencv.py#L30-L36) | 신뢰도 0.6 미만인 후보를 제외합니다. |
+| [좌표 변환](opencv.py#L38-L43) | 오른쪽 아래 좌표에서 왼쪽 위 좌표를 빼 폭과 높이를 얻습니다. |
+| [추적 표시](opencv.py#L45-L57) | 이전 프레임의 기록과 연결해 트랙이 확정된 경우에만 화면에 ID를 표시합니다. |
+
+**주요 기여** · 검출기와 추적기의 좌표 표현을 맞췄습니다. 첫 프레임에 ID가 없으면 트랙이 아직 확정되지 않았는지 먼저 확인하세요.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -53,13 +61,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Detection](opencv.py) | Webcam index 0 and external weights | Keep boxes at confidence 0.6 or higher. |
 | Tracking | Boxes, confidence, class and frame | Pass top-left coordinates and extents to Deep SORT with `max_age=50`. |
 | Display | Confirmed tracks | Draw track IDs. Per-frame processing time is a local measurement, independent of tracking accuracy. |
+
+[`opencv.py`](opencv.py)
+
+</details>
 
 ## 빠른 실행
 
