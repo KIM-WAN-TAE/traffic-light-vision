@@ -13,23 +13,34 @@
 
 ## System architecture
 
-The annotation converter and the color classifier run independently. A trained detector is an external dependency between those stages.
+Normalized boxes train an external detector. During inference the detector locates the crop and HSV rules classify pixels inside it.
 
-[![From traffic light labels to color decisions](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![Training labels and color inference](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>Mermaid 다이어그램 펼치기</summary>
+<summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["JSON corners and signal attributes"] --> B["Check dimensions and class mapping"]
-B --> C["Normalized YOLO labels"]
-C -.-> D["External detector training"]
-D -.-> E["Detector weights"]
-F["BGR image"] --> G["YOLO boxes"]
-E --> G
-G --> H["Clip each region and convert to HSV"]
-H --> I["Color rule or fallback"]
+flowchart TB
+    A(["Annotation JSON · Corners · attributes · image size"])
+    B["convert_labels.py · Map class · validate bounds · normalize"]
+    C[("YOLO labels · class · cx · cy · w · h")]
+    E["External training · Train a detector"]
+    D(["BGR image · Top 300 rows · up to 1,980 px wide"])
+    F["YOLO inference · conf = 0.2 · boxes in pixels"]
+    G{"detect_traffic_light_color · Clip ROI · BGR → HSV"}
+    H(["Red + green · turn left"])
+    I(["Other matches · stop · yellow · green"])
+    J(["Empty or unmatched · etc"])
+    A -->|"x₁, y₁, x₂, y₂"| B
+    B -->|"normalized xywh"| C
+    C -.->|"labels"| E
+    D -->|"pixels"| F
+    E -.->|"weights"| F
+    F -->|"x, y, w, h"| G
+    G -->|"both colors"| H
+    G -->|"color rule"| I
+    G -->|"fallback"| J
 ```
 
 </details>
