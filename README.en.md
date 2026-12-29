@@ -15,6 +15,11 @@ The [converter](convert_labels.py) maps 11 signal attributes to class IDs and tu
 
 The annotation converter and the color classifier run independently. A trained detector is an external dependency between those stages.
 
+[![From traffic light labels to color decisions](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
 A["JSON corners and signal attributes"] --> B["Check dimensions and class mapping"]
@@ -26,6 +31,8 @@ E --> G
 G --> H["Clip each region and convert to HSV"]
 H --> I["Color rule or fallback"]
 ```
+
+</details>
 
 ### Component interfaces
 
