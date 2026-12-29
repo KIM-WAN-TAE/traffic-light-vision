@@ -39,7 +39,7 @@ class Labelme2YOLO(object):
             
             if os.path.exists(yolo_path):
                 # yolo path가 존재하면 지정된 디렉토리와 그 하위 디렉토리 및 파일을 모두 삭제할 
-                shutil.rmtree(yolo_path)
+                raise FileExistsError(f"Choose an empty output location: {yolo_path}")
             # yolo path에 해당하는 폴더 생성
             os.makedirs(yolo_path)    
                 
@@ -150,10 +150,8 @@ class Labelme2YOLO(object):
                                             target_dir, 
                                             yolo_obj_list)
                     else:
-                        os.remove(json_path)
-                        os.remove(img_path)
+                        print(f"Skipping invalid annotation: {json_path}")
                 else:
-                    # os.remove(json_path)
                     continue
         
         print('Generating dataset.yaml file ...')
