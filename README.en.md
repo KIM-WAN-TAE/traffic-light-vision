@@ -2,7 +2,15 @@
 
 # YOLOv8 and Deep SORT · Tracking across frames
 
+## Code overview
+
 This experiment follows an object across webcam frames. It converts detector corner coordinates to the origin and dimensions consumed by the tracker.
+
+**Contribution** · The adapter converts YOLO corners to top-left, width and height. It waits for a confirmed track before drawing the ID.
+
+[`opencv.py`](opencv.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -52,6 +60,37 @@ flowchart TB
 | [Detection](opencv.py) | Webcam index 0 and external weights | Keep boxes at confidence 0.6 or higher. |
 | Tracking | Boxes, confidence, class and frame | Pass top-left coordinates and extents to Deep SORT with `max_age=50`. |
 | Display | Confirmed tracks | Draw track IDs. Per-frame processing time is a local measurement, independent of tracking accuracy. |
+
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch archive/yolo-tracking --single-branch https://github.com/KIM-WAN-TAE/traffic-light-vision.git
+cd traffic-light-vision
+```
+
+</details>
+
+**Python 3.12** · From the repository root
+
+```bash
+python3 - <<'PY'
+import ast
+from pathlib import Path
+tree = ast.parse(Path('opencv.py').read_text())
+for node in ast.walk(tree):
+    if isinstance(node, ast.Call) and ast.unparse(node.func) in ('DeepSort', 'cv2.VideoCapture'):
+        print(ast.unparse(node))
+PY
+```
+
+The source reports `max_age=50` and camera index 0 without opening a device.
+
+### Run the system
+
+On a desktop, run `python3 -m pip install ultralytics deep-sort-realtime opencv-python`. Supply `yolov8n.pt` and `coco128.txt` in `yolov8_pretrained/`, then run `python3 opencv.py` for webcam tracking.
 
 ## What to inspect
 

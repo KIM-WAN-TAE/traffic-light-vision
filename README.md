@@ -2,7 +2,15 @@
 
 # YOLOv8과 Deep SORT · 프레임 사이의 객체 추적
 
+## 코드 개요
+
 같은 물체가 여러 프레임에 걸쳐 검출될 때 ID를 유지하는 실험입니다. 검출기가 내보낸 모서리 좌표를 추적기가 받는 시작점과 폭·높이로 바꿉니다.
+
+**주요 기여** · YOLO의 모서리 좌표를 Deep SORT가 받는 좌상단·폭·높이로 변환하고 확정된 트랙에만 ID를 표시합니다.
+
+[`opencv.py`](opencv.py)
+
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
@@ -52,6 +60,37 @@ flowchart TB
 | [Detection](opencv.py) | Webcam index 0 and external weights | Keep boxes at confidence 0.6 or higher. |
 | Tracking | Boxes, confidence, class and frame | Pass top-left coordinates and extents to Deep SORT with `max_age=50`. |
 | Display | Confirmed tracks | Draw track IDs. Per-frame processing time is a local measurement, independent of tracking accuracy. |
+
+## 빠른 실행
+
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch archive/yolo-tracking --single-branch https://github.com/KIM-WAN-TAE/traffic-light-vision.git
+cd traffic-light-vision
+```
+
+</details>
+
+**Python 3.12** · 저장소 루트에서 실행합니다.
+
+```bash
+python3 - <<'PY'
+import ast
+from pathlib import Path
+tree = ast.parse(Path('opencv.py').read_text())
+for node in ast.walk(tree):
+    if isinstance(node, ast.Call) and ast.unparse(node.func) in ('DeepSort', 'cv2.VideoCapture'):
+        print(ast.unparse(node))
+PY
+```
+
+트래커의 `max_age=50`과 카메라 인덱스 0을 코드에서 직접 읽습니다.
+
+### 실제 구동 조건과 순서
+
+화면이 있는 환경에 `python3 -m pip install ultralytics deep-sort-realtime opencv-python`을 실행합니다. `yolov8_pretrained/`에 `yolov8n.pt`와 `coco128.txt`를 준비한 뒤 `python3 opencv.py`로 웹캠 영상을 엽니다.
 
 ## 코드에서 확인할 지점
 
