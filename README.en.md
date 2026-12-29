@@ -6,20 +6,32 @@ This notebook traces the path from a network output array to image boxes. Each c
 
 ## System architecture
 
-The notebook demonstrates Darknet inference through OpenCV DNN. It expects separate configuration, weights and a test image.
+The notebook tests objectness and the best class probability separately. It then maps normalized coordinates back to the input image for suppression.
 
-[![From Darknet outputs to image boxes](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![YOLOv3 output decoding](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>View the Mermaid diagram</summary>
 
 ```mermaid
-flowchart TD
-A["YOLOv3 configuration and weights"] --> B["OpenCV DNN"]
-C["frame_2.jpg"] --> D["416 by 416 blob"]
-D --> B
-B --> E["Candidate boxes"]
-E --> F["Objectness filter and NMS"]
+flowchart TB
+    A(["Darknet · yolov3.cfg · yolov3.weights"])
+    B(["frame_2.jpg · OpenCV · BGR"])
+    C["readNetFromDarknet · Output layer names"]
+    D["blobFromImage · 416 × 416 · scale 1/255"]
+    E["net.forward · cx · cy · w · h · objectness · classes"]
+    F{"Candidate filter · p[4] &gt; 0.9  ∧  max(p[5:]) &gt; 0.9"}
+    G["Pixel coordinates · left · top · width · height"]
+    H(["Discard candidate · Either score ≤ 0.9"])
+    I(["NMSBoxes · score &gt; 0.9 · IoU 0.5"])
+    A -->|"model"| C
+    B -->|"resize"| D
+    C -->|"outputs"| E
+    D -->|"setInput"| E
+    E -->|"detections"| F
+    F -->|"pass"| G
+    F -->|"reject"| H
+    G -->|"boxes + scores"| I
 ```
 
 </details>
