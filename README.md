@@ -8,6 +8,11 @@
 
 The notebook demonstrates Darknet inference through OpenCV DNN. It expects separate configuration, weights and a test image.
 
+[![From Darknet outputs to image boxes](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>Mermaid 다이어그램 펼치기</summary>
+
 ```mermaid
 flowchart TD
 A["YOLOv3 configuration and weights"] --> B["OpenCV DNN"]
@@ -16,6 +21,8 @@ D --> B
 B --> E["Candidate boxes"]
 E --> F["Objectness filter and NMS"]
 ```
+
+</details>
 
 ### Component interfaces
 
