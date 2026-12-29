@@ -2,13 +2,21 @@
 
 # OpenCV DNN · Reading YOLOv3 detections
 
-## Code overview
+## When to use it
 
-This notebook traces the path from a network output array to image boxes. Each cell isolates an operation, from input scaling to duplicate suppression.
+Use this notebook to see why YOLOv3 may report several boxes for one object and how duplicate detections are removed.
 
-**Contribution** · The notebook isolates candidate generation and suppression so score filtering can be compared with overlap filtering.
+> **Example** · When two high-scoring boxes overlap heavily, keep the stronger one and suppress the redundant box. This is non-maximum suppression (NMS).
 
-[`practice2.ipynb`](practice2.ipynb)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Prepare](practice2.ipynb) | Resize the image to 416 × 416 and divide pixel values by 255. |
+| [Decode](practice2.ipynb) | Scale the model’s relative coordinates back to pixels in the original image. |
+| [Suppress](practice2.ipynb) | Apply a score threshold of 0.9 and an overlap threshold of 0.5 in `NMSBoxes`. |
+
+**My contribution** · This early notebook exposes intermediate values cell by cell. The thresholds are specific to this example.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -52,13 +60,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Notebook](practice2.ipynb) | Image, cfg and weights | Scale image values by 1/255 and create a 416 by 416 blob. |
 | Candidate filter | Network outputs | The notebook reads objectness at index 4 and uses a threshold of 0.9. |
 | Suppression | Boxes and scores | Inspect the NMS call with overlap threshold 0.5 before adapting it to a different detector. |
+
+[`practice2.ipynb`](practice2.ipynb)
+
+</details>
 
 ## Quick start
 

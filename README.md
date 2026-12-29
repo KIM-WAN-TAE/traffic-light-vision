@@ -2,13 +2,21 @@
 
 # OpenCV DNN · YOLOv3 검출 결과 해석
 
-## 코드 개요
+## 언제 사용하나요?
 
-학습된 모델의 출력 배열이 이미지 위의 박스로 바뀌는 과정을 셀 단위로 살펴보는 초기 실험입니다. 입력 크기 변환과 중복 박스 제거를 분리해 확인할 수 있습니다.
+YOLOv3가 한 물체 주위에 여러 개의 사각형을 그릴 때, 어떤 검출을 남기는지 한 장의 이미지로 확인하는 노트북입니다.
 
-**주요 기여** · YOLOv3의 출력에서 후보 박스를 만들고 중복을 제거하는 단계를 분리해 신뢰도와 NMS 임계값의 영향을 관찰합니다.
+> **예시** · 같은 물체를 둘러싼 높은 점수의 박스 두 개가 크게 겹치면, 점수가 높은 박스를 먼저 남기고 다른 박스를 제거합니다. 이 절차를 비최대 억제(NMS)라고 합니다.
 
-[`practice2.ipynb`](practice2.ipynb)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [입력 변환](practice2.ipynb) | 이미지를 416 × 416 크기로 바꾸고 픽셀 값을 255로 나눕니다. |
+| [좌표 복원](practice2.ipynb) | 모델의 상대 좌표를 원본 이미지의 픽셀 좌표로 바꿉니다. |
+| [중복 제거](practice2.ipynb) | `NMSBoxes`에 점수 기준 0.9와 겹침 기준 0.5를 적용합니다. |
+
+**주요 기여** · 셀 단위로 중간값을 확인하는 초기 실험입니다. 두 임계값은 해당 예제의 설정입니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -52,13 +60,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Notebook](practice2.ipynb) | Image, cfg and weights | Scale image values by 1/255 and create a 416 by 416 blob. |
 | Candidate filter | Network outputs | The notebook reads objectness at index 4 and uses a threshold of 0.9. |
 | Suppression | Boxes and scores | Inspect the NMS call with overlap threshold 0.5 before adapting it to a different detector. |
+
+[`practice2.ipynb`](practice2.ipynb)
+
+</details>
 
 ## 빠른 실행
 
