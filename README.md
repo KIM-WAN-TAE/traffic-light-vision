@@ -13,7 +13,7 @@
 
 ## System architecture
 
-Normalized boxes train an external detector. During inference the detector locates the crop and HSV rules classify pixels inside it.
+**Which part finds the light, and which part reads its color?** The detector learns where to look from labeled boxes. At inference time, the color function examines pixels inside each box. Red and green together indicate a left turn. An empty crop returns “etc”.
 
 [![Training labels and color inference](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -22,22 +22,32 @@ Normalized boxes train an external detector. During inference the detector locat
 
 ```mermaid
 flowchart TB
-    A(["Annotation JSON · Corners · attributes · image size"])
-    B["convert_labels.py · Map class · validate bounds · normalize"]
+    A(["Labeled image · JSON · Two corners, signal attributes and image size"])
+    B["convert_labels.py · Check bounds and scale coordinates to 0–1"]
     C[("YOLO labels · class · cx · cy · w · h")]
     E["External training · Train a detector"]
     D(["BGR image · Top 300 rows · up to 1,980 px wide"])
     F["YOLO inference · conf = 0.2 · boxes in pixels"]
-    G{"detect_traffic_light_color · Clip ROI · BGR → HSV"}
-    H(["Red + green · turn left"])
-    I(["Other matches · stop · yellow · green"])
-    J(["Empty or unmatched · etc"])
+    G{"detect_traffic_light_color · Crop the box and convert BGR to HSV"}
+    H(["Red and green · Left turn"])
+    I(["Other matches · Stop, yellow or green"])
+    J(["No usable color · etc"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,C,D source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class B,E,F operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class G,J decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class H,I result
+    classDef external stroke-dasharray:6 4
+    class E external
     A -->|"x₁, y₁, x₂, y₂"| B
     B -->|"normalized xywh"| C
-    C -.->|"labels"| E
+    C -.->|"training labels"| E
     D -->|"pixels"| F
-    E -.->|"weights"| F
-    F -->|"x, y, w, h"| G
+    E -.->|"trained weights"| F
+    F -->|"box position and size"| G
     G -->|"both colors"| H
     G -->|"color rule"| I
     G -->|"fallback"| J
