@@ -6,7 +6,7 @@
 
 ## System architecture
 
-The notebook tests objectness and the best class probability separately. It then maps normalized coordinates back to the input image for suppression.
+**Why do some YOLO boxes disappear?** A candidate needs both objectness and class probability above 0.9. OpenCV then compares the surviving boxes and suppresses overlaps using an intersection-over-union threshold of 0.5.
 
 [![YOLOv3 output decoding](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -17,17 +17,25 @@ The notebook tests objectness and the best class probability separately. It then
 flowchart TB
     A(["Darknet · yolov3.cfg · yolov3.weights"])
     B(["frame_2.jpg · OpenCV · BGR"])
-    C["readNetFromDarknet · Output layer names"]
+    C["readNetFromDarknet · Load the detector and output layers"]
     D["blobFromImage · 416 × 416 · scale 1/255"]
-    E["net.forward · cx · cy · w · h · objectness · classes"]
-    F{"Candidate filter · p[4] &gt; 0.9  ∧  max(p[5:]) &gt; 0.9"}
+    E["net.forward · Box center, size, objectness and class scores"]
+    F{"Candidate filter · Are both scores above 0.9?"}
     G["Pixel coordinates · left · top · width · height"]
     H(["Discard candidate · Either score ≤ 0.9"])
-    I(["NMSBoxes · score &gt; 0.9 · IoU 0.5"])
+    I(["NMSBoxes · Keep distinct detections · IoU 0.5"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class C,D,E,G operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class F,H decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class I result
     A -->|"model"| C
     B -->|"resize"| D
-    C -->|"outputs"| E
-    D -->|"setInput"| E
+    C -->|"detector"| E
+    D -->|"input image"| E
     E -->|"detections"| F
     F -->|"pass"| G
     F -->|"reject"| H
