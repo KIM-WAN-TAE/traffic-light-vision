@@ -1,75 +1,32 @@
+**한국어** · [English](README.en.md)　/　[프로젝트 개요](https://github.com/KIM-WAN-TAE/traffic-light-vision)
 
-Yolo-Nas(tutorial)
-import datetime
-import cv2
-from ultralytics import YOLO
-from deep_sort_realtime.deepsort_tracker import DeepSort
+# OpenCV DNN · YOLOv3 검출 결과 해석
 
-CONFIDENCE_THRESHOLD = 0.6
-GREEN = (0, 255, 0)
-WHITE = (255, 255, 255)
+학습된 모델의 출력 배열이 이미지 위의 박스로 바뀌는 과정을 셀 단위로 살펴보는 초기 실험입니다. 입력 크기 변환과 중복 박스 제거를 분리해 확인할 수 있습니다.
 
-coco128 = open('./yolov8_pretrained/coco128.txt', 'r')
-data = coco128.read()
-class_list = data.split('\n')
-coco128.close()
+## System architecture
 
-model = YOLO('./yolov8_pretrained/yolov8n.pt')
-tracker = DeepSort(max_age=50)
+The notebook demonstrates Darknet inference through OpenCV DNN. It expects separate configuration, weights and a test image.
 
-cap = cv2.VideoCapture(0)
-cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+```mermaid
+flowchart TD
+A["YOLOv3 configuration and weights"] --> B["OpenCV DNN"]
+C["frame_2.jpg"] --> D["416 by 416 blob"]
+D --> B
+B --> E["Candidate boxes"]
+E --> F["Objectness filter and NMS"]
+```
 
-while True:
-    start = datetime.datetime.now()
+### Component interfaces
 
-    ret, frame = cap.read()
-    if not ret:
-        print('Cam Error')
-        break
+| Component | Input | Output and design decision |
+| --- | --- | --- |
+| [Notebook](practice2.ipynb) | Image, cfg and weights | Scale image values by 1/255 and create a 416 by 416 blob. |
+| Candidate filter | Network outputs | The notebook reads objectness at index 4 and uses a threshold of 0.9. |
+| Suppression | Boxes and scores | Inspect the NMS call with overlap threshold 0.5 before adapting it to a different detector. |
 
-    detection = model.predict(source=[frame], save=False)[0]
-    results = []
+## 코드에서 확인할 지점
 
-    for data in detection.boxes.data.tolist(): # data : [xmin, ymin, xmax, ymax, confidence_score, class_id]
-        confidence = float(data[4])
-        if confidence < CONFIDENCE_THRESHOLD:
-            continue
+외부 모델 파일과 frame_2.jpg가 필요합니다. 한 이미지에서 겹친 후보 수를 NMS 전후로 비교하세요. 이 노트북의 임계값은 실험 설정이며 신호등 검출 성능을 나타내지 않습니다.
 
-        xmin, ymin, xmax, ymax = int(data[0]), int(data[1]), int(data[2]), int(data[3])
-        label = int(data[5])
-        # cv2.rectangle(frame, (xmin, ymin), (xmax, ymax), (0, 255, 0), 2)
-        # cv2.putText(frame, class_list[label]+' '+str(round(confidence, 3)) + '%', (xmin, ymin), cv2.FONT_ITALIC, 1, (255, 255, 255), 2)
-
-        results.append([[xmin, ymin, xmax-xmin, ymax-ymin], confidence, label])
-
-    tracks = tracker.update_tracks(results, frame=frame)
-
-    for track in tracks:
-        if not track.is_confirmed():
-            continue
-
-        track_id = track.track_id
-        ltrb = track.to_ltrb()
-
-        xmin, ymin, xmax, ymax = int(ltrb[0]), int(ltrb[1]), int(ltrb[2]), int(ltrb[3])
-        cv2.rectangle(frame, (xmin, ymin), (xmax, ymax), GREEN, 2)
-        cv2.rectangle(frame, (xmin, ymin - 20), (xmin + 20, ymin), GREEN, -1)
-        cv2.putText(frame, str(track_id), (xmin + 5, ymin - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.5, WHITE, 2)
-
-    end = datetime.datetime.now()
-
-    total = (end - start).total_seconds()
-    # print(f'Time to process 1 frame: {total * 1000:.0f} milliseconds')
-
-    fps = f'FPS: {1 / total:.2f}'
-    cv2.putText(frame, fps, (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
-
-    cv2.imshow('frame', frame)
-
-    if cv2.waitKey(1) == ord('q'):
-        break
-
-cap.release()
-cv2.destroyAllWindows()
+[Original tracking notes](https://github.com/KIM-WAN-TAE/traffic-light-vision/blob/cb27694c7bc58b99350f73846fab848a7a1c899b/README.md)
