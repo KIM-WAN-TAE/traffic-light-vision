@@ -8,6 +8,11 @@ This experiment follows an object across webcam frames. It converts detector cor
 
 The webcam script connects single-frame detections to a tracker. The notebook is a separate, earlier inference experiment.
 
+[![Tracking objects across webcam frames](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
 A["Webcam frame"] --> B["YOLOv8n"]
@@ -16,6 +21,8 @@ C --> D["Convert corners to width and height"]
 D --> E["Deep SORT"]
 E --> F["Draw confirmed IDs and frame rate"]
 ```
+
+</details>
 
 ### Component interfaces
 
