@@ -1,14 +1,22 @@
-**한국어** · [English](README.en.md)　 /　[전체 프로젝트](https://github.com/KIM-WAN-TAE)　 /　[CI](https://github.com/KIM-WAN-TAE/traffic-light-vision/actions/workflows/checks.yml)
+**한국어** · [English](README.en.md)　 /　[전체 프로젝트](https://github.com/KIM-WAN-TAE?tab=repositories)　 /　[CI](https://github.com/KIM-WAN-TAE/traffic-light-vision/actions/workflows/checks.yml)
 
 # 신호등 인식 | 주석 변환과 색상 판별
 
-## 코드 개요
+## 언제 사용하나요?
 
-학습 데이터의 좌표 오류와 영상에서의 색상 판단을 따로 검사합니다. [변환기](convert_labels.py)는 신호 속성 11종을 클래스 ID로 바꾸고 두 모서리를 YOLO의 정규화된 중심점과 폭·높이로 변환합니다.
+신호등 학습 데이터를 만들 때는 사람이 그린 사각형을 YOLO 형식으로 바꿔야 합니다. 모델이 신호등을 찾은 뒤에는 그 영역 안의 실제 색상도 검사할 수 있습니다.
 
-**주요 기여** · 두 모서리의 순서를 정규화하고 이미지 밖의 박스를 거부하도록 했습니다. 검출 후에는 빨간색이 HSV 색상환 양끝에 걸치는 경우도 검사합니다.
+> **예시** · 100 × 50 이미지에서 빨간불 박스의 두 꼭짓점이 (20, 10)과 (60, 30)이면 중심은 (40, 20), 크기는 40 × 20입니다. 이미지 크기로 나누면 학습용 한 줄은 `2 0.4 0.4 0.4 0.4`가 됩니다.
 
-[`convert_labels.py`](convert_labels.py) · [`color_bgr2hsv_detect.py`](color_bgr2hsv_detect.py) · [`test_vision.py`](tests/test_vision.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [라벨 변환](convert_labels.py#L44-L56) | 11개 신호 속성을 클래스 번호에 연결하고, 중심과 폭·높이를 0과 1 사이의 비율로 저장합니다. |
+| [입력 검증](convert_labels.py#L26-L41) | 두 점을 거꾸로 그려도 순서를 바로잡습니다. 화면 밖이거나 면적이 0인 박스는 거부합니다. |
+| [색상 판별](color_bgr2hsv_detect.py#L7-L29) | 검출 영역을 색상·채도·밝기인 HSV로 변환해 신호를 읽습니다. 빨강은 색상 범위 양끝을 모두 확인합니다. |
+
+**주요 기여** · 좌표 변환과 색상 판별을 분리해 잘못된 라벨과 잘못된 검출을 각각 재현할 수 있게 했습니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -56,13 +64,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Label conversion](convert_labels.py) | Two corners and image dimensions | Sort coordinates, reject invalid boxes and normalize by width and height independently. |
 | [Color rules](color_bgr2hsv_detect.py) | BGR crop restricted to a detection | Combine both red hue intervals. Red with green maps to the left-turn case. Empty crops return `etc`. |
 | [Sample](examples/signals.json) | 100 by 50 pixels | A 40 by 20 box centered at pixel 40,20 yields four normalized values of 0.4. |
+
+[`convert_labels.py`](convert_labels.py) · [`color_bgr2hsv_detect.py`](color_bgr2hsv_detect.py) · [`test_vision.py`](tests/test_vision.py)
+
+</details>
 
 ## 빠른 실행
 

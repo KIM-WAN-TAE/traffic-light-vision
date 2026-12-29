@@ -1,14 +1,22 @@
-[한국어](README.md) · **English**　 /　[All projects](https://github.com/KIM-WAN-TAE/KIM-WAN-TAE/blob/main/README.en.md)　 /　[CI](https://github.com/KIM-WAN-TAE/traffic-light-vision/actions/workflows/checks.yml)
+[한국어](README.md) · **English**　 /　[All projects](https://github.com/KIM-WAN-TAE?tab=repositories)　 /　[CI](https://github.com/KIM-WAN-TAE/traffic-light-vision/actions/workflows/checks.yml)
 
 # Traffic light vision | Labels and color
 
-## Code overview
+## When to use it
 
-The [converter](convert_labels.py) maps 11 signal attributes to class IDs and turns two rectangle corners into normalized YOLO center, width and height values. Annotation checks run independently of inference.
+Use the converter to turn hand-drawn traffic light rectangles into YOLO labels. After a detector locates a signal, a separate color check can inspect the pixels inside the box.
 
-**Contribution** · The converter handles reversed corners and rejects boxes outside the image. The color check covers both red hue ranges around the HSV wraparound.
+> **Example** · In a 100 × 50 image, a red signal from (20, 10) to (60, 30) has center (40, 20) and size 40 × 20. Dividing by image dimensions gives the YOLO row `2 0.4 0.4 0.4 0.4`.
 
-[`convert_labels.py`](convert_labels.py) · [`color_bgr2hsv_detect.py`](color_bgr2hsv_detect.py) · [`test_vision.py`](tests/test_vision.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Convert](convert_labels.py#L44-L56) | Map 11 signal attributes to class IDs and normalize the center, width and height. |
+| [Validate](convert_labels.py#L26-L41) | Reorder reversed corners and reject zero-area or out-of-frame boxes. |
+| [Classify](color_bgr2hsv_detect.py#L7-L29) | Convert the crop to hue, saturation and value (HSV). Test both ends of the hue scale for red. |
+
+**My contribution** · I separated annotation conversion from color classification so a label error can be reproduced independently of a detection error.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -56,13 +64,18 @@ flowchart TB
 
 </details>
 
-### Component interfaces
+<details>
+<summary>Component interfaces and source files</summary>
 
 | Component | Input | Output and design decision |
 | --- | --- | --- |
 | [Label conversion](convert_labels.py) | Two corners and image dimensions | Sort coordinates, reject invalid boxes and normalize by width and height independently. |
 | [Color rules](color_bgr2hsv_detect.py) | BGR crop restricted to a detection | Combine both red hue intervals. Red with green maps to the left-turn case. Empty crops return `etc`. |
 | [Sample](examples/signals.json) | 100 by 50 pixels | A 40 by 20 box centered at pixel 40,20 yields four normalized values of 0.4. |
+
+[`convert_labels.py`](convert_labels.py) · [`color_bgr2hsv_detect.py`](color_bgr2hsv_detect.py) · [`test_vision.py`](tests/test_vision.py)
+
+</details>
 
 ## Quick start
 
