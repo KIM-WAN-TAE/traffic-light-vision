@@ -1,86 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="title desc">
-<title id="title">Per-frame detections and persistent tracks</title><desc id="desc">Deep SORT receives box extents and the original image. The display draws IDs only after track confirmation.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="876" viewBox="0 0 960 876" role="img" aria-labelledby="title desc">
+<title id="title">Per-frame detections and persistent tracks</title><desc id="desc">YOLO finds boxes independently in each frame. Deep SORT uses each box and the original image to update existing tracks. An object gets a visible ID only when its track is confirmed.</desc>
 <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
 <g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<path d="M265 96 L265 132 Q265 144 277 144 L420 144 Q432 144 432 156 L432 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="265" cy="96" r="3.7" fill="#365573"/>
-<path d="M695 96 L695 132 Q695 144 683 144 L540 144 Q528 144 528 156 L528 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="695" cy="96" r="3.7" fill="#365573"/>
-<path d="M480 236 L480 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="236" r="3.7" fill="#365573"/>
-<path d="M432 376 L432 384 Q432 396 420 396 L277 396 Q265 396 265 408 L265 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="432" cy="376" r="3.7" fill="#365573"/>
-<path d="M528 376 L528 384 Q528 396 540 396 L683 396 Q695 396 695 408 L695 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="528" cy="376" r="3.7" fill="#365573"/>
-<path d="M265 516 L265 538 Q265 550 277 550 L468 550 Q480 550 480 562 L480 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="265" cy="516" r="3.7" fill="#365573"/>
-<path d="M89 60 L34 60 Q22 60 22 72 L22 608 Q22 620 34 620 L245 620" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
-<path d="M251 620 l-11.0 5.5 l0 -11 Z" fill="#365573"/>
-<circle cx="89" cy="60" r="3.7" fill="#365573"/>
-<path d="M432 656 L432 664 Q432 676 420 676 L277 676 Q265 676 265 688 L265 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="432" cy="656" r="3.7" fill="#365573"/>
-<path d="M528 656 L528 664 Q528 676 540 676 L683 676 Q695 676 695 688 L695 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="528" cy="656" r="3.7" fill="#365573"/>
-<text x="265" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">frame</text>
-<text x="695" y="122" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">weights</text>
-<text x="518" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">boxes</text>
-<text x="265" y="423" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">keep</text>
-<text x="695" y="423" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">below threshold</text>
-<text x="372" y="540" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">score · class · box</text>
-<text x="33" y="340" font-size="17" font-weight="700" fill="#365573" transform="rotate(90 33 340)"> original frame</text>
-<text x="265" y="703" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">is_confirmed()</text>
-<text x="695" y="703" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">elapsed time</text>
-<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="89" y="24" width="352" height="72" rx="36"/>
+<g id="key">
+<rect x="70" y="23" width="22" height="16" rx="8" fill="#728399"/>
+<text x="150.5" y="37" font-size="17" font-weight="700" fill="#2b435e">Input / data</text>
+<rect x="240" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
+<text x="308.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
+<path d="M384 31 l6 -8 h12 l6 8 -6 8 h-12 Z" fill="#b7761a"/>
+<text x="492.5" y="37" font-size="17" font-weight="700" fill="#7a4505">Check / exception</text>
+<rect x="609" y="23" width="22" height="16" rx="8" fill="#238270"/>
+<text x="672.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
+<path d="M738 31 h27" stroke="#425c75" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M770 31 l-8 -5 v10 Z" fill="#425c75"/>
+<text x="835.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Separate path</text>
+</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
+<path d="M265 152 L265 188 Q265 200 277 200 L420 200 Q432 200 432 212 L432 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="265" cy="152" r="3.7" fill="#425c75"/>
+<path d="M695 152 L695 188 Q695 200 683 200 L540 200 Q528 200 528 212 L528 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="695" cy="152" r="3.7" fill="#425c75"/>
+<path d="M480 292 L480 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="292" r="3.7" fill="#425c75"/>
+<path d="M432 432 L432 440 Q432 452 420 452 L277 452 Q265 452 265 464 L265 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="432" cy="432" r="3.7" fill="#425c75"/>
+<path d="M528 432 L528 440 Q528 452 540 452 L683 452 Q695 452 695 464 L695 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="528" cy="432" r="3.7" fill="#425c75"/>
+<path d="M265 572 L265 594 Q265 606 277 606 L468 606 Q480 606 480 618 L480 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="265" cy="572" r="3.7" fill="#425c75"/>
+<path d="M89 116 L34 116 Q22 116 22 128 L22 664 Q22 676 34 676 L245 676" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M251 676 l-11.0 5.5 l0 -11 Z" fill="#425c75"/>
+<circle cx="89" cy="116" r="3.7" fill="#425c75"/>
+<path d="M432 712 L432 720 Q432 732 420 732 L277 732 Q265 732 265 744 L265 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="432" cy="712" r="3.7" fill="#425c75"/>
+<path d="M528 712 L528 720 Q528 732 540 732 L683 732 Q695 732 695 744 L695 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="528" cy="712" r="3.7" fill="#425c75"/>
+<text x="265" y="178" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">frame</text>
+<text x="695" y="178" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">weights</text>
+<text x="518" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">boxes</text>
+<text x="265" y="479" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">keep</text>
+<text x="695" y="479" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">below threshold</text>
+<text x="372" y="596" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">score · class · box</text>
+<text x="33" y="396" font-size="17" font-weight="700" fill="#425c75" transform="rotate(90 33 396)">original frame</text>
+<text x="265" y="759" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">is_confirmed()</text>
+<text x="695" y="759" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">elapsed time</text>
+<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="89" y="80" width="352" height="72" rx="36"/>
 </g>
-<text x="265" y="58" font-size="21" font-weight="700" fill="#132f4b">VideoCapture(0)</text>
-<text x="265" y="82" font-size="17.5" font-weight="400" fill="#284762">640 × 480 · BGR</text>
-<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<path d="M511 33 c0 -12 368 -12 368 0 v54 c0 12 -368 12 -368 0 Z"/><path d="M511 33 c0 10 368 10 368 0" fill="none" stroke-width="1.2"/>
+<text x="265" y="114" font-size="21" font-weight="700" fill="#2b435e">Webcam · VideoCapture(0)</text>
+<text x="265" y="138" font-size="17.5" font-weight="400" fill="#2b435e">640 × 480 · BGR</text>
+<g id="node-B" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<path d="M511 89 c0 -12 368 -12 368 0 v54 c0 12 -368 12 -368 0 Z"/><path d="M511 89 c0 10 368 10 368 0" fill="none" stroke-width="1.2"/>
 </g>
-<text x="695" y="62" font-size="21" font-weight="700" fill="#132f4b">yolov8n.pt</text>
-<text x="695" y="83" font-size="17.5" font-weight="400" fill="#284762">External weights</text>
-<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="252" y="164" width="456" height="72" rx="9"/>
+<text x="695" y="118" font-size="21" font-weight="700" fill="#2b435e">yolov8n.pt</text>
+<text x="695" y="139" font-size="17.5" font-weight="400" fill="#2b435e">External weights</text>
+<g id="node-C" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="252" y="220" width="456" height="72" rx="9"/>
 </g>
-<text x="480" y="198" font-size="21" font-weight="700" fill="#132f4b">YOLO.predict</text>
-<text x="480" y="222" font-size="17.5" font-weight="400" fill="#284762">xmin · ymin · xmax · ymax</text>
-<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<path d="M275 304 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
+<text x="480" y="254" font-size="21" font-weight="700" fill="#123f77">YOLO.predict</text>
+<text x="480" y="278" font-size="17.5" font-weight="400" fill="#123f77">xmin · ymin · xmax · ymax</text>
+<g id="node-D" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<path d="M275 360 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
 </g>
-<text x="480" y="338" font-size="21" font-weight="700" fill="#132f4b">confidence ≥ 0.6</text>
-<text x="480" y="362" font-size="17.5" font-weight="400" fill="#284762">Filter each detection</text>
-<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="81" y="444" width="368" height="72" rx="9"/>
+<text x="480" y="394" font-size="21" font-weight="700" fill="#7a4505">Confidence ≥ 0.6?</text>
+<text x="480" y="418" font-size="17.5" font-weight="400" fill="#7a4505">Check each box separately</text>
+<g id="node-E" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="81" y="500" width="368" height="72" rx="9"/>
 </g>
-<text x="265" y="478" font-size="21" font-weight="700" fill="#132f4b">Box conversion</text>
-<text x="265" y="502" font-size="17.5" font-weight="400" fill="#284762">left · top · width · height</text>
-<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="519" y="444" width="352" height="72" rx="36"/>
+<text x="265" y="534" font-size="21" font-weight="700" fill="#123f77">Convert box coordinates</text>
+<text x="265" y="558" font-size="17.5" font-weight="400" fill="#123f77">Left, top, width and height</text>
+<g id="node-F" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<rect x="519" y="500" width="352" height="72" rx="36"/>
 </g>
-<text x="695" y="478" font-size="21" font-weight="700" fill="#132f4b">Skip box</text>
-<text x="695" y="502" font-size="17.5" font-weight="400" fill="#284762">No candidate for this box</text>
-<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="252" y="584" width="456" height="72" rx="9"/>
+<text x="695" y="534" font-size="21" font-weight="700" fill="#7a4505">Skip this box</text>
+<text x="695" y="558" font-size="17.5" font-weight="400" fill="#7a4505">Below the confidence limit</text>
+<g id="node-G" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="252" y="640" width="456" height="72" rx="9"/>
 </g>
-<text x="480" y="618" font-size="21" font-weight="700" fill="#132f4b">DeepSort.update_tracks</text>
-<text x="480" y="642" font-size="17.5" font-weight="400" fill="#284762">max_age = 50 · frame + detections</text>
-<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="89" y="724" width="352" height="72" rx="36"/>
+<text x="480" y="674" font-size="21" font-weight="700" fill="#123f77">DeepSort.update_tracks</text>
+<text x="480" y="698" font-size="17.5" font-weight="400" fill="#123f77">Match detections to tracks · max_age = 50</text>
+<g id="node-H" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="89" y="780" width="352" height="72" rx="36"/>
 </g>
-<text x="265" y="758" font-size="21" font-weight="700" fill="#132f4b">Confirmed tracks</text>
-<text x="265" y="782" font-size="17.5" font-weight="400" fill="#284762">track_id · to_ltrb()</text>
-<g id="node-I" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="519" y="724" width="352" height="72" rx="36"/>
+<text x="265" y="814" font-size="21" font-weight="700" fill="#085949">Confirmed tracks</text>
+<text x="265" y="838" font-size="17.5" font-weight="400" fill="#085949">Draw each ID and box</text>
+<g id="node-I" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="519" y="780" width="352" height="72" rx="36"/>
 </g>
-<text x="695" y="758" font-size="21" font-weight="700" fill="#132f4b">Frame timing</text>
-<text x="695" y="782" font-size="17.5" font-weight="400" fill="#284762">FPS = 1 / Δt</text>
+<text x="695" y="814" font-size="21" font-weight="700" fill="#085949">Frame timing</text>
+<text x="695" y="838" font-size="17.5" font-weight="400" fill="#085949">FPS = 1 / Δt</text>
 </g></svg>

@@ -6,7 +6,7 @@ This experiment follows an object across webcam frames. It converts detector cor
 
 ## System architecture
 
-Deep SORT receives box extents and the original image. The display draws IDs only after track confirmation.
+**How does an object keep its ID across frames?** YOLO finds boxes independently in each frame. Deep SORT uses each box and the original image to update existing tracks. An object gets a visible ID only when its track is confirmed.
 
 [![Per-frame detections and persistent tracks](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -15,22 +15,30 @@ Deep SORT receives box extents and the original image. The display draws IDs onl
 
 ```mermaid
 flowchart TB
-    A(["VideoCapture(0) · 640 × 480 · BGR"])
+    A(["Webcam · VideoCapture(0) · 640 × 480 · BGR"])
     B[("yolov8n.pt · External weights")]
     C["YOLO.predict · xmin · ymin · xmax · ymax"]
-    D{"confidence ≥ 0.6 · Filter each detection"}
-    E["Box conversion · left · top · width · height"]
-    F(["Skip box · No candidate for this box"])
-    G["DeepSort.update_tracks · max_age = 50 · frame + detections"]
-    H(["Confirmed tracks · track_id · to_ltrb()"])
+    D{"Confidence ≥ 0.6? · Check each box separately"}
+    E["Convert box coordinates · Left, top, width and height"]
+    F(["Skip this box · Below the confidence limit"])
+    G["DeepSort.update_tracks · Match detections to tracks · max_age = 50"]
+    H(["Confirmed tracks · Draw each ID and box"])
     I(["Frame timing · FPS = 1 / Δt"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class C,E,G operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class D,F decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class H,I result
     A -->|"frame"| C
     B -->|"weights"| C
     C -->|"boxes"| D
     D -->|"keep"| E
     D -->|"below threshold"| F
     E -->|"score · class · box"| G
-    A -.->|" original frame"| G
+    A -.->|"original frame"| G
     G -->|"is_confirmed()"| H
     G -->|"elapsed time"| I
 ```
