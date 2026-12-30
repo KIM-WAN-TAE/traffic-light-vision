@@ -52,13 +52,13 @@ flowchart TB
     H(["Red and green · Left turn"])
     I(["Other matches · Stop, yellow or green"])
     J(["No usable color · etc"])
-    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    classDef source fill:#f3f7fb,stroke:#96b9de,color:#18324e,stroke-width:2px
     class A,C,D source
-    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    classDef operation fill:#e0eaf5,stroke:#709fd2,color:#18324e,stroke-width:2px
     class B,E,F operation
-    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    classDef decision fill:#bdd3ea,stroke:#3c7bbe,color:#162d46,stroke-width:2px
     class G,J decision
-    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    classDef result fill:#22466d,stroke:#22466d,color:#ffffff,stroke-width:2px
     class H,I result
     classDef external stroke-dasharray:6 4
     class E external
