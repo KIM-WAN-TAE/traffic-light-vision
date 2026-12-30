@@ -28,14 +28,19 @@
 
 YOLOv8은 한 프레임에서 물체를 찾습니다. Deep SORT는 직전까지의 기록과 새 검출을 연결해 같은 물체의 ID를 유지합니다.
 
+[![YOLOv8 · 웹캠 영상에서 같은 물체의 ID 유지하기](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **프레임별 검출** · 웹캠에서 프레임을 읽고 YOLOv8로 위치·신뢰도·클래스를 얻습니다. 신뢰도가 0.6보다 낮은 박스는 추적기에 보내지 않습니다.
 2. **검출 연결** · 두 모서리 좌표를 왼쪽 위 좌표와 폭·높이로 바꿉니다. `update_tracks()`에 변환한 박스와 영상을 함께 넘기면 기존 기록과 비교해 추적 상태를 갱신합니다.
 3. **화면 갱신** · 추적이 확정된 물체에만 박스와 ID를 그립니다. 한 프레임 처리 시간으로 FPS를 계산하고 다음 프레임을 읽습니다. 첫 검출에 ID가 바로 보이지 않을 수 있습니다.
 
-[![YOLOv8과 Deep SORT · 프레임 사이의 객체 추적 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
