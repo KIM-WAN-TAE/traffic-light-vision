@@ -22,7 +22,13 @@ Use this notebook to see why YOLOv3 may report several boxes for one object and 
 
 ## System architecture
 
-**Why do some YOLO boxes disappear?** A candidate needs both objectness and class probability above 0.9. OpenCV then compares the surviving boxes and suppresses overlaps using an intersection-over-union threshold of 0.5.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+This notebook follows one image through YOLOv3 and shows why only a few of its candidate boxes survive.
+
+1. **Prepare the input** · Load the Darknet configuration and weights in OpenCV. Resize `frame_2.jpg` to 416 × 416 and divide pixel values by 255.
+2. **Filter candidates** · The network returns box centers, sizes and two kinds of scores. Keep a candidate only when objectness and its best class score both exceed 0.9.
+3. **Remove duplicates** · Convert centers and sizes to top-left coordinates, widths and heights in original pixels. `NMSBoxes` suppresses overlapping candidates at an IoU threshold of 0.5 and returns the boxes to display.
 
 [![YOLOv3 output decoding](docs/architecture/system.svg)](docs/architecture/system.svg)
 

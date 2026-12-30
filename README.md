@@ -18,16 +18,24 @@ YOLOv3가 한 물체 주위에 여러 개의 사각형을 그릴 때, 어떤 검
 
 **주요 기여** · 셀 단위로 중간값을 확인하는 초기 실험입니다. 두 임계값은 해당 예제의 설정입니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**Why do some YOLO boxes disappear?** A candidate needs both objectness and class probability above 0.9. OpenCV then compares the surviving boxes and suppresses overlaps using an intersection-over-union threshold of 0.5.
+## 시스템 아키텍처
 
-[![YOLOv3 output decoding](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+이 노트북은 이미지 한 장에 대해 YOLOv3가 만든 수많은 후보 중 어떤 박스가 화면에 남는지 보여줍니다.
+
+1. **입력 준비** · OpenCV로 Darknet 설정과 가중치를 읽습니다. `frame_2.jpg`를 416 × 416으로 바꾸고 픽셀 값을 255로 나눠 모델 입력을 만듭니다.
+2. **후보 선별** · 모델은 박스 중심·크기와 두 종류의 점수를 반환합니다. 물체가 있을 가능성과 가장 높은 클래스 점수가 모두 0.9를 넘어야 후보를 남깁니다.
+3. **중복 제거** · 중심과 크기를 원본 이미지의 왼쪽 위 좌표·폭·높이로 바꿉니다. `NMSBoxes`가 겹침 비율(IoU) 0.5를 기준으로 중복 후보를 억제해 화면에 그릴 박스를 고릅니다.
+
+[![OpenCV DNN · YOLOv3 검출 결과 해석 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -61,13 +69,13 @@ flowchart TB
 </details>
 
 <details>
-<summary>Component interfaces and source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
-| Component | Input | Output and design decision |
+| 구성 요소 | 입력 | 처리와 출력 |
 | --- | --- | --- |
-| [Notebook](practice2.ipynb) | Image, cfg and weights | Scale image values by 1/255 and create a 416 by 416 blob. |
-| Candidate filter | Network outputs | The notebook reads objectness at index 4 and uses a threshold of 0.9. |
-| Suppression | Boxes and scores | Inspect the NMS call with overlap threshold 0.5 before adapting it to a different detector. |
+| [노트북](practice2.ipynb) | 이미지·설정·가중치 | 416 × 416 입력 배열을 만듭니다. |
+| 후보 필터 | 네트워크 출력 | 물체 점수와 클래스 점수를 각각 검사합니다. |
+| 중복 제거 | 박스와 점수 | 겹침 기준 0.5로 남길 박스를 고릅니다. |
 
 [`practice2.ipynb`](practice2.ipynb)
 
