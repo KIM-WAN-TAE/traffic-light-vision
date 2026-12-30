@@ -28,14 +28,19 @@ YOLOv3가 한 물체 주위에 여러 개의 사각형을 그릴 때, 어떤 검
 
 이 노트북은 이미지 한 장에 대해 YOLOv3가 만든 수많은 후보 중 어떤 박스가 화면에 남는지 보여줍니다.
 
+[![OpenCV DNN · 한 장의 사진에서 중복 검출을 줄이는 법](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **입력 준비** · OpenCV로 Darknet 설정과 가중치를 읽습니다. `frame_2.jpg`를 416 × 416으로 바꾸고 픽셀 값을 255로 나눠 모델 입력을 만듭니다.
 2. **후보 선별** · 모델은 박스 중심·크기와 두 종류의 점수를 반환합니다. 물체가 있을 가능성과 가장 높은 클래스 점수가 모두 0.9를 넘어야 후보를 남깁니다.
 3. **중복 제거** · 중심과 크기를 원본 이미지의 왼쪽 위 좌표·폭·높이로 바꿉니다. `NMSBoxes`가 겹침 비율(IoU) 0.5를 기준으로 중복 후보를 억제해 화면에 그릴 박스를 고릅니다.
 
-[![OpenCV DNN · YOLOv3 검출 결과 해석 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB

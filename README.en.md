@@ -26,14 +26,19 @@ Use this notebook to see why YOLOv3 may report several boxes for one object and 
 
 This notebook follows one image through YOLOv3 and shows why only a few of its candidate boxes survive.
 
+[![OpenCV DNN · Removing duplicate detections in one image](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Prepare the input** · Load the Darknet configuration and weights in OpenCV. Resize `frame_2.jpg` to 416 × 416 and divide pixel values by 255.
 2. **Filter candidates** · The network returns box centers, sizes and two kinds of scores. Keep a candidate only when objectness and its best class score both exceed 0.9.
 3. **Remove duplicates** · Convert centers and sizes to top-left coordinates, widths and heights in original pixels. `NMSBoxes` suppresses overlapping candidates at an IoU threshold of 0.5 and returns the boxes to display.
 
-[![YOLOv3 output decoding](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB

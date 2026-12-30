@@ -1,92 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="876" viewBox="0 0 960 876" role="img" aria-labelledby="title desc">
-<title id="title">YOLOv3 output decoding</title><desc id="desc">A candidate needs both objectness and class probability above 0.9. OpenCV then compares the surviving boxes and suppresses overlaps using an intersection-over-union threshold of 0.5.</desc>
-<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
-<g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<g id="key">
-<rect x="190" y="23" width="22" height="16" rx="8" fill="#728399"/>
-<text x="246.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
-<rect x="311" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
-<text x="379.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
-<path d="M455 31 l6 -8 h12 l6 8 -6 8 h-12 Z" fill="#b7761a"/>
-<text x="563.5" y="37" font-size="17" font-weight="700" fill="#7a4505">Check / exception</text>
-<rect x="680" y="23" width="22" height="16" rx="8" fill="#238270"/>
-<text x="743.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
-</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
-<path d="M265 152 L265 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="265" cy="152" r="3.7" fill="#425c75"/>
-<path d="M695 152 L695 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="695" cy="152" r="3.7" fill="#425c75"/>
-<path d="M265 292 L265 328 Q265 340 277 340 L420 340 Q432 340 432 352 L432 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="265" cy="292" r="3.7" fill="#425c75"/>
-<path d="M695 292 L695 328 Q695 340 683 340 L540 340 Q528 340 528 352 L528 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="695" cy="292" r="3.7" fill="#425c75"/>
-<path d="M480 432 L480 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="480" cy="432" r="3.7" fill="#425c75"/>
-<path d="M432 572 L432 580 Q432 592 420 592 L277 592 Q265 592 265 604 L265 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="432" cy="572" r="3.7" fill="#425c75"/>
-<path d="M528 572 L528 580 Q528 592 540 592 L683 592 Q695 592 695 604 L695 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="528" cy="572" r="3.7" fill="#425c75"/>
-<path d="M265 712 L265 734 Q265 746 277 746 L468 746 Q480 746 480 758 L480 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
-<circle cx="265" cy="712" r="3.7" fill="#425c75"/>
-<text x="303" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">model</text>
-<text x="732" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">resize</text>
-<text x="265" y="318" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">detector</text>
-<text x="695" y="318" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">input image</text>
-<text x="536" y="471" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">detections</text>
-<text x="265" y="619" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">pass</text>
-<text x="695" y="619" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">reject</text>
-<text x="372" y="736" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">boxes + scores</text>
-<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
-<rect x="89" y="80" width="352" height="72" rx="36"/>
-</g>
-<text x="265" y="114" font-size="21" font-weight="700" fill="#2b435e">Darknet</text>
-<text x="265" y="138" font-size="17.5" font-weight="400" fill="#2b435e">yolov3.cfg · yolov3.weights</text>
-<g id="node-B" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
-<rect x="519" y="80" width="352" height="72" rx="36"/>
-</g>
-<text x="695" y="114" font-size="21" font-weight="700" fill="#2b435e">frame_2.jpg</text>
-<text x="695" y="138" font-size="17.5" font-weight="400" fill="#2b435e">OpenCV · BGR</text>
-<g id="node-C" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="81" y="220" width="368" height="72" rx="9"/>
-</g>
-<text x="265" y="254" font-size="21" font-weight="700" fill="#123f77">readNetFromDarknet</text>
-<text x="265" y="278" font-size="17.5" font-weight="400" fill="#123f77">Load the detector and output layers</text>
-<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="511" y="220" width="368" height="72" rx="9"/>
-</g>
-<text x="695" y="254" font-size="21" font-weight="700" fill="#123f77">blobFromImage</text>
-<text x="695" y="278" font-size="17.5" font-weight="400" fill="#123f77">416 × 416 · scale 1/255</text>
-<g id="node-E" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="252" y="360" width="456" height="72" rx="9"/>
-</g>
-<text x="480" y="394" font-size="21" font-weight="700" fill="#123f77">net.forward</text>
-<text x="480" y="418" font-size="17.5" font-weight="400" fill="#123f77">Box center, size, objectness and class scores</text>
-<g id="node-F" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
-<path d="M275 500 h410 l23 36 -23 36 h-410 l-23 -36 Z"/>
-</g>
-<text x="480" y="534" font-size="21" font-weight="700" fill="#7a4505">Candidate filter</text>
-<text x="480" y="558" font-size="17.5" font-weight="400" fill="#7a4505">Are both scores above 0.9?</text>
-<g id="node-G" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
-<rect x="81" y="640" width="368" height="72" rx="9"/>
-</g>
-<text x="265" y="674" font-size="21" font-weight="700" fill="#123f77">Pixel coordinates</text>
-<text x="265" y="698" font-size="17.5" font-weight="400" fill="#123f77">left · top · width · height</text>
-<g id="node-H" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
-<rect x="519" y="640" width="352" height="72" rx="36"/>
-</g>
-<text x="695" y="674" font-size="21" font-weight="700" fill="#7a4505">Discard candidate</text>
-<text x="695" y="698" font-size="17.5" font-weight="400" fill="#7a4505">Either score ≤ 0.9</text>
-<g id="node-I" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
-<rect x="260" y="780" width="440" height="72" rx="36"/>
-</g>
-<text x="480" y="814" font-size="21" font-weight="700" fill="#085949">NMSBoxes</text>
-<text x="480" y="838" font-size="17.5" font-weight="400" fill="#085949">Keep distinct detections · IoU 0.5</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="566" viewBox="0 0 920 566" role="img" aria-labelledby="title desc" xml:lang="en" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">
+<title id="title">OpenCV DNN · Removing duplicate detections in one image</title><desc id="desc">YOLOv3 · Load Darknet weights and configuration · Input image · Resize to 416 × 416 and divide by 255 · Detect candidate objects · Predict center, size, objectness and class scores · Are both scores above 0.9? · Keep boxes passing both tests and convert them to original pixels · Keep distinct boxes · NMSBoxes suppresses overlapping candidates at an IoU threshold of 0.5</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.3" markerHeight="5.3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536e89"/></marker></defs>
+<rect x="0" y="0" width="920" height="566" rx="15" fill="#fff" stroke="none" stroke-width="1.6"/>
+<rect x="26" y="23" width="160" height="38" rx="7" fill="#163451" stroke="none" stroke-width="1.6"/>
+<text x="106.0" y="49" font-size="21" fill="white" text-anchor="middle" font-weight="700" data-max="144">OpenCV DNN</text>
+<text x="205" y="51" font-size="28" fill="#122d48" text-anchor="start" font-weight="700" data-max="682">Removing duplicate detections in one image</text>
+<rect x="30.0" y="84" width="414.0" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<path transform="translate(47.0 112.16) scale(1.32)" d="M5 5H19V19H5ZM9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22" fill="none" stroke="#475f78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93.0" y="121" font-size="24" fill="#182e45" text-anchor="start" font-weight="700" data-max="334.0">YOLOv3</text>
+<text x="93.0" y="150" font-size="19.0" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">Load Darknet weights and configuration</text>
+<rect x="476.0" y="84" width="414.0" height="88" rx="12" fill="#f6f8fb" stroke="#cbd6e3" stroke-width="1.6"/>
+<path transform="translate(493.0 112.16) scale(1.32)" d="M2 7H6L8 4H16L18 7H22V20H2Z M16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13Z" fill="none" stroke="#475f78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="539.0" y="121" font-size="24" fill="#182e45" text-anchor="start" font-weight="700" data-max="334.0">Input image</text>
+<text x="539.0" y="150" font-size="19.6" fill="#30465d" text-anchor="start" font-weight="400" data-max="334.0">Resize to 416 × 416 and divide by 255</text>
+<rect x="95.0" y="206" width="730.0" height="88" rx="12" fill="#edf4ff" stroke="#b1ccef" stroke-width="1.6"/>
+<path transform="translate(112.0 234.16) scale(1.32)" d="M3 8V3H8M16 3H21V8M21 16V21H16M8 21H3V16M2 12H22M8 8H16M8 16H16" fill="none" stroke="#255eb0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158.0" y="243" font-size="24" fill="#163e75" text-anchor="start" font-weight="700" data-max="650.0">Detect candidate objects</text>
+<text x="158.0" y="272" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="650.0">Predict center, size, objectness and class scores</text>
+<path d="M237.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M683.0 172V203" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="95.0" y="328" width="730.0" height="88" rx="12" fill="#fff6e5" stroke="#e6bf72" stroke-width="1.6"/>
+<path transform="translate(112.0 356.16) scale(1.32)" d="M12 2L22 12L12 22L2 12ZM8.5 12L11 14.5L15.5 9.5" fill="none" stroke="#995400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158.0" y="365" font-size="24" fill="#754107" text-anchor="start" font-weight="700" data-max="650.0">Are both scores above 0.9?</text>
+<text x="158.0" y="394" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="650.0">Keep boxes passing both tests and convert them to original pixels</text>
+<path d="M460.0 294V325" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="30.0" y="450" width="860.0" height="88" rx="12" fill="#e5f8f1" stroke="#86cbbb" stroke-width="1.6"/>
+<path transform="translate(47.0 478.16) scale(1.32)" d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12 M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12M12 1V5M12 19V23M1 12H5M19 12H23" fill="none" stroke="#00755f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="93.0" y="487" font-size="24" fill="#075746" text-anchor="start" font-weight="700" data-max="780.0">Keep distinct boxes</text>
+<text x="93.0" y="516" font-size="19.7" fill="#30465d" text-anchor="start" font-weight="400" data-max="780.0">NMSBoxes suppresses overlapping candidates at an IoU threshold of 0.5</text>
+<path d="M460.0 416V447" fill="none" stroke="#536e89" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#tip)"/>
+</svg>
