@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-YOLOv8은 한 프레임에서 물체를 찾습니다. Deep SORT는 직전까지의 기록과 새 검출을 연결해 같은 물체의 ID를 유지합니다.
+YOLOv8의 신뢰도가 **0.6 이상인 박스**만 Deep SORT에 전달합니다. 추적기가 이전 기록과 연결해 확정한 물체에만 ID를 표시하므로, 처음 검출된 프레임에서는 번호가 보이지 않을 수 있습니다.
 
-[![YOLOv8 · 웹캠 영상에서 같은 물체의 ID 유지하기](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![YOLOv8 · 프레임 간 검출 연결과 ID 유지](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

@@ -24,9 +24,9 @@ Track the same object across webcam frames. YOLOv8 locates objects in each image
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-YOLOv8 locates objects in one frame. Deep SORT links new detections to track history so an object can keep its ID across frames.
+Only boxes with **confidence of at least 0.6** reach Deep SORT. The display shows IDs for confirmed tracks, so a new detection can appear before its ID does.
 
-[![YOLOv8 · Keeping object IDs across video frames](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![YOLOv8 · Associating detections across video frames](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
