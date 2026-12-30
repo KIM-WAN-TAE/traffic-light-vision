@@ -28,14 +28,19 @@
 
 신호등이 어디에 있는지는 검출기가 찾고 어떤 색이 켜졌는지는 박스 안의 픽셀로 판단합니다. 두 단계 사이에는 별도의 모델 학습이 필요합니다.
 
+[![신호등 인식 · 위치는 YOLO로, 색상은 픽셀로 판단](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **학습 라벨 생성** · JSON의 두 꼭짓점을 정렬하고 이미지 밖이거나 면적이 없는 박스를 거릅니다. 신호 속성을 클래스 번호로 바꾼 뒤 중심과 크기를 이미지 폭·높이로 나눠 YOLO 라벨로 저장합니다.
 2. **신호등 위치 찾기** · 라벨로 외부에서 학습한 가중치를 불러옵니다. 이미지 상단 300행, 최대 1,980픽셀 너비에서 신뢰도 기준 0.2로 검출한 박스를 원본 영상에 적용합니다.
 3. **색상 판정** · 박스 안을 HSV로 바꿔 빨강을 색상 범위 양끝에서 찾습니다. 빨강과 초록이 함께 있으면 좌회전, 빨강만 있으면 정지입니다. 그 외에는 노랑·초록 순으로 검사하고 유효한 색이 없으면 `etc`를 표시합니다.
 
-[![신호등 인식 | 주석 변환과 색상 판별 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB

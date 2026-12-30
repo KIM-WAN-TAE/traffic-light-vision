@@ -26,14 +26,19 @@ Use the converter to turn hand-drawn traffic light rectangles into YOLO labels. 
 
 A detector locates traffic lights and a pixel rule reads the illuminated color. A separate training step connects label preparation to inference.
 
+[![Traffic lights · YOLO finds the light, pixels reveal its color](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Prepare training labels** · Sort the two JSON corners and reject empty or out-of-bounds boxes. Map the signal attribute to a class ID and normalize center and size by image dimensions for YOLO.
 2. **Locate the signal** · Load externally trained weights. Run detection at confidence 0.2 over the top 300 rows and up to 1,980 columns, then crop each box from the original image.
 3. **Read the color** · Convert the crop to HSV and test both ends of the red hue range. Red with green means a left turn and red alone means stop. Otherwise check yellow, then green. Empty or unmatched crops yield `etc`.
 
-[![Training labels and color inference](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TB
