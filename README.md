@@ -18,16 +18,24 @@
 
 **주요 기여** · 좌표 변환과 색상 판별을 분리해 잘못된 라벨과 잘못된 검출을 각각 재현할 수 있게 했습니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**Which part finds the light, and which part reads its color?** The detector learns where to look from labeled boxes. At inference time, the color function examines pixels inside each box. Red and green together indicate a left turn. An empty crop returns “etc”.
+## 시스템 아키텍처
 
-[![Training labels and color inference](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+신호등이 어디에 있는지는 검출기가 찾고 어떤 색이 켜졌는지는 박스 안의 픽셀로 판단합니다. 두 단계 사이에는 별도의 모델 학습이 필요합니다.
+
+1. **학습 라벨 생성** · JSON의 두 꼭짓점을 정렬하고 이미지 밖이거나 면적이 없는 박스를 거릅니다. 신호 속성을 클래스 번호로 바꾼 뒤 중심과 크기를 이미지 폭·높이로 나눠 YOLO 라벨로 저장합니다.
+2. **신호등 위치 찾기** · 라벨로 외부에서 학습한 가중치를 불러옵니다. 이미지 상단 300행, 최대 1,980픽셀 너비에서 신뢰도 기준 0.2로 검출한 박스를 원본 영상에 적용합니다.
+3. **색상 판정** · 박스 안을 HSV로 바꿔 빨강을 색상 범위 양끝에서 찾습니다. 빨강과 초록이 함께 있으면 좌회전, 빨강만 있으면 정지입니다. 그 외에는 노랑·초록 순으로 검사하고 유효한 색이 없으면 `etc`를 표시합니다.
+
+[![신호등 인식 | 주석 변환과 색상 판별 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -65,15 +73,15 @@ flowchart TB
 </details>
 
 <details>
-<summary>Component interfaces and source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
-| Component | Input | Output and design decision |
+| 구성 요소 | 입력 | 처리와 출력 |
 | --- | --- | --- |
-| [Label conversion](convert_labels.py) | Two corners and image dimensions | Sort coordinates, reject invalid boxes and normalize by width and height independently. |
-| [Color rules](color_bgr2hsv_detect.py) | BGR crop restricted to a detection | Combine both red hue intervals. Red with green maps to the left-turn case. Empty crops return `etc`. |
-| [Sample](examples/signals.json) | 100 by 50 pixels | A 40 by 20 box centered at pixel 40,20 yields four normalized values of 0.4. |
+| [라벨 변환](convert_labels.py) | 두 모서리와 이미지 크기 | 잘못된 영역을 거부하고 가로와 세로를 각 축의 크기로 나눕니다. |
+| [색상 규칙](color_bgr2hsv_detect.py) | 검출 박스의 픽셀 | 빨강의 두 범위를 합쳐 확인합니다. 빈 영역은 `etc`입니다. |
+| [입력 예제](examples/signals.json) | 100 × 50 이미지 | 중심 (40, 20), 크기 40 × 20을 변환하면 네 값이 모두 0.4입니다. |
 
-[`convert_labels.py`](convert_labels.py) · [`color_bgr2hsv_detect.py`](color_bgr2hsv_detect.py) · [`test_vision.py`](tests/test_vision.py)
+[`convert_labels.py`](convert_labels.py) · [`color_bgr2hsv_detect.py`](color_bgr2hsv_detect.py) · [`signals.json`](examples/signals.json) · [`test_vision.py`](tests/test_vision.py)
 
 </details>
 
