@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-신호등이 어디에 있는지는 검출기가 찾고 어떤 색이 켜졌는지는 박스 안의 픽셀로 판단합니다. 두 단계 사이에는 별도의 모델 학습이 필요합니다.
+변환한 라벨로 외부에서 학습한 YOLO가 신호등 위치를 찾습니다. 색상 검사는 **검출 박스 안에서만** 진행합니다. 빨강과 초록이 동시에 켜진 경우를 먼저 확인해야 좌회전 신호가 정지로 분류되지 않습니다.
 
-[![신호등 인식 · 위치는 YOLO로, 색상은 픽셀로 판단](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![신호등 인식 · YOLO 위치 검출과 HSV 신호 판정](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

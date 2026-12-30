@@ -24,9 +24,9 @@ Use the converter to turn hand-drawn traffic light rectangles into YOLO labels. 
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-A detector locates traffic lights and a pixel rule reads the illuminated color. A separate training step connects label preparation to inference.
+YOLO uses weights trained externally on the converted labels to locate each light. The HSV test examines **only pixels inside that box**. Testing red and green together first prevents a left-turn signal from being classified as a stop.
 
-[![Traffic lights · YOLO finds the light, pixels reveal its color](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![Traffic lights · YOLO localization and HSV signal classification](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
