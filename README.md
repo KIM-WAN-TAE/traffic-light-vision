@@ -26,9 +26,9 @@ YOLOv3가 한 물체 주위에 여러 개의 사각형을 그릴 때, 어떤 검
 
 **한국어** · [English](README.en.md#system-architecture)
 
-이 노트북은 이미지 한 장에 대해 YOLOv3가 만든 수많은 후보 중 어떤 박스가 화면에 남는지 보여줍니다.
+물체 점수와 최고 클래스 점수가 **모두 0.9를 넘어야** 후보로 남습니다. 같은 물체를 여러 번 표시하지 않도록 남은 박스를 원본 좌표로 바꾼 뒤 IoU 0.5를 기준으로 중복을 줄입니다.
 
-[![OpenCV DNN · 한 장의 사진에서 중복 검출을 줄이는 법](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![OpenCV DNN · 점수와 겹침 비율로 검출 후보 선별](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

@@ -24,9 +24,9 @@ Use this notebook to see why YOLOv3 may report several boxes for one object and 
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-This notebook follows one image through YOLOv3 and shows why only a few of its candidate boxes survive.
+A detection survives only if **both objectness and the top class score exceed 0.9**. After conversion to image coordinates, non-maximum suppression uses an IoU threshold of 0.5 to reduce duplicate boxes.
 
-[![OpenCV DNN · Removing duplicate detections in one image](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![OpenCV DNN · Filtering detections by score and overlap](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
