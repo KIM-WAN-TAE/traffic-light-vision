@@ -22,7 +22,13 @@ Track the same object across webcam frames. YOLOv8 locates objects in each image
 
 ## System architecture
 
-**How does an object keep its ID across frames?** YOLO finds boxes independently in each frame. Deep SORT uses each box and the original image to update existing tracks. An object gets a visible ID only when its track is confirmed.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+YOLOv8 locates objects in one frame. Deep SORT links new detections to track history so an object can keep its ID across frames.
+
+1. **Detect each frame** · Read a webcam frame and obtain locations, scores and classes from YOLOv8. Discard boxes below 0.6 confidence before tracking.
+2. **Associate detections** · Convert the two corners to left, top, width and height. Pass the boxes and image to `update_tracks()` to match them against existing tracks.
+3. **Update the display** · Draw a box and ID only for confirmed tracks. Compute FPS from the frame duration and continue to the next frame. A first detection may have no visible ID yet.
 
 [![Per-frame detections and persistent tracks](docs/architecture/system.svg)](docs/architecture/system.svg)
 

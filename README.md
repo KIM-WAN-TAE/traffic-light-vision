@@ -18,16 +18,24 @@
 
 **주요 기여** · 검출기와 추적기의 좌표 표현을 맞췄습니다. 첫 프레임에 ID가 없으면 트랙이 아직 확정되지 않았는지 먼저 확인하세요.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**How does an object keep its ID across frames?** YOLO finds boxes independently in each frame. Deep SORT uses each box and the original image to update existing tracks. An object gets a visible ID only when its track is confirmed.
+## 시스템 아키텍처
 
-[![Per-frame detections and persistent tracks](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+YOLOv8은 한 프레임에서 물체를 찾습니다. Deep SORT는 직전까지의 기록과 새 검출을 연결해 같은 물체의 ID를 유지합니다.
+
+1. **프레임별 검출** · 웹캠에서 프레임을 읽고 YOLOv8로 위치·신뢰도·클래스를 얻습니다. 신뢰도가 0.6보다 낮은 박스는 추적기에 보내지 않습니다.
+2. **검출 연결** · 두 모서리 좌표를 왼쪽 위 좌표와 폭·높이로 바꿉니다. `update_tracks()`에 변환한 박스와 영상을 함께 넘기면 기존 기록과 비교해 추적 상태를 갱신합니다.
+3. **화면 갱신** · 추적이 확정된 물체에만 박스와 ID를 그립니다. 한 프레임 처리 시간으로 FPS를 계산하고 다음 프레임을 읽습니다. 첫 검출에 ID가 바로 보이지 않을 수 있습니다.
+
+[![YOLOv8과 Deep SORT · 프레임 사이의 객체 추적 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -62,13 +70,13 @@ flowchart TB
 </details>
 
 <details>
-<summary>Component interfaces and source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
-| Component | Input | Output and design decision |
+| 구성 요소 | 입력 | 처리와 출력 |
 | --- | --- | --- |
-| [Detection](opencv.py) | Webcam index 0 and external weights | Keep boxes at confidence 0.6 or higher. |
-| Tracking | Boxes, confidence, class and frame | Pass top-left coordinates and extents to Deep SORT with `max_age=50`. |
-| Display | Confirmed tracks | Draw track IDs. Per-frame processing time is a local measurement, independent of tracking accuracy. |
+| [검출](opencv.py) | 웹캠 0번과 외부 가중치 | 신뢰도 0.6 이상인 박스를 남깁니다. |
+| 추적 | 박스·점수·클래스·프레임 | 좌표를 변환한 뒤 `max_age=50`으로 설정한 Deep SORT에 전달합니다. |
+| 표시 | 확정된 추적 결과 | ID와 FPS를 표시합니다. FPS는 추적 정확도와 별개입니다. |
 
 [`opencv.py`](opencv.py)
 
